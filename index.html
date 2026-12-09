@@ -283,6 +283,15 @@ html.page-open .backbtn{display:inline-flex}
 .facts div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--line)}
 .facts dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:4px}
 
+/* work experience on the About page */
+.work-h{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:2.2em 0 12px;padding-top:18px;border-top:3px solid var(--fg)}
+.job h3{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.job h3 span{font-weight:400;opacity:.8}
+.about-text .job .mono{font-size:12px;line-height:1.4;margin:0;color:var(--accent)}
+.job ul{list-style:none}
+.job li{font-size:clamp(17px,1.5vw,19px);padding:8px 0 8px 22px;position:relative;border-bottom:1.5px solid var(--line)}
+.job li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
 /* CONTACT */
 .links{list-style:none;border-top:3px solid var(--fg);margin-bottom:56px}
 .links a{display:grid;grid-template-columns:8.5em 1fr auto;gap:12px;align-items:baseline;padding:20px 0;border-bottom:1.5px solid var(--line);text-decoration:none}
@@ -465,6 +474,16 @@ html.page-open .backbtn{display:inline-flex}
         <!-- EDIT: rewrite this in your own words -->
         <p>I'm Bruno Agtereek. I have been studying AV-Specialist at Hilversum Media Park for two years now. There I learn editing, camera and lighting.</p>
         <p>In my free time I take a lot of photos. I live in Amsterdam.</p>
+        <h2 class="work-h">Work experience</h2>
+        <div class="job">
+          <p class="mono">Sept 2025 &ndash; Jan 2026 &middot; Fulltime</p>
+          <h3>Equipme.nl <span>&middot; film equipment rental</span></h3>
+          <ul>
+            <li>Customer service for customers who rent film equipment.</li>
+            <li>Delivered equipment to customers.</li>
+            <li>I know how to handle expensive and fragile equipment carefully.</li>
+          </ul>
+        </div>
       </div>
       <dl class="facts">
         <!-- EDIT: facts on the right -->
@@ -472,6 +491,7 @@ html.page-open .backbtn{display:inline-flex}
         <div><dt>Where</dt><dd>Hilversum Media Park</dd></div>
         <div><dt>Based in</dt><dd>Amsterdam</dd></div>
         <div><dt>I do</dt><dd>Editing, camera, lighting</dd></div>
+        <div><dt>Worked at</dt><dd>Equipme.nl, film equipment rental</dd></div>
         <div><dt>Free time</dt><dd>Photography</dd></div>
       </dl>
     </div>
