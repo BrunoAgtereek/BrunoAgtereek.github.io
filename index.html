@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Agtereek — Portfolio</title>
+<meta name="description" content="Portfolio of Bruno Agtereek, AV-Techniek student at Hilversum Media Park. Camera, editing, lighting and photography.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d9432a'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23f4ead6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@900&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  BRUNO AGTEREEK — PORTFOLIO
+  One file. Everything you normally want to change is marked
+  with "EDIT" comments:
+
+    1. Texts ............ search for "EDIT" in the HTML below
+    2. Photos ........... the PHOTOS list at the top of the <script>
+    3. Videos / links ... in the PROJECTS and CONTACT sections
+
+  Photos go in a folder called "photos" next to this file.
+  ============================================================
+-->
+
+<style>
+/* ---------- 1. Basics ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bar:56px;
+  --paper:#f4ead6;      /* cream used for text on dark */
+  --ink:#141210;        /* near-black */
+  --wall:#ece5d6;       /* home background */
+  --floor:#dfd5c1;
+  --photo-bg:#f3ece2; /* EDIT: background colour behind photos (matches your edits) */
+  --red:#d9432a; --mustard:#edb92e; --blue:#1d3a8f; --mint:#cfe3d2; --orange:#e4572e;
+  --f-body:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-mono:'DM Mono',ui-monospace,monospace;
+  --f-poster:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+  --f-wide:'Unbounded','Arial Black',sans-serif;
+  /* paper grain, drawn on top of every sleeve */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--wall);overflow-x:hidden}
+html.page-open,html.page-open body{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+
+/* ---------- 2. Top bar (always black with cream text) ---------- */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:50;background:#111;color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 22px}
+.brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.backbtn{display:none;align-items:center;gap:8px;height:34px;padding:0 14px;border:1.5px solid var(--paper);border-radius:999px;text-decoration:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.backbtn:hover{background:var(--paper);color:#111}
+html.page-open .backbtn{display:inline-flex}
+.bar nav{margin-left:auto;display:flex;gap:4px}
+.bar nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 10px;border-radius:6px}
+.bar nav a:hover{background:#2a2a2a}
+.bar nav a[aria-current="page"]{background:var(--paper);color:#111}
+.sound{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;height:34px;padding:0 12px;border:1.5px solid #555;border-radius:999px;white-space:nowrap}
+.sound[aria-pressed="true"]{border-color:var(--mustard);color:var(--mustard)}
+
+/* ---------- 3. Home: intro text + the crate ---------- */
+.home{position:relative;margin-top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));min-height:520px;display:grid;grid-template-columns:minmax(320px,40%) 1fr;overflow:hidden;
+  background:linear-gradient(var(--wall) 0 76%,var(--floor) 76%)}
+.intro{align-self:center;padding:0 0 9vh 6vw;position:relative;z-index:2}
+.intro h1{font-weight:800;font-size:clamp(52px,7.2vw,124px);line-height:.88;letter-spacing:-.035em;margin:18px 0 24px}
+.intro p.lead{font-size:clamp(17px,1.4vw,21px);max-width:26em}
+.intro .hint{margin-top:26px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;background:#111;color:var(--paper);border-radius:999px}
+.intro .hint i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+.scene-wrap{position:relative;--s:1}
+.scene{position:absolute;left:50%;top:79%;width:0;height:0;perspective:2600px;perspective-origin:0 -160px;transform:scale(var(--s))}
+.crate{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-36deg)}
+/* a crate is built from flat planes ("pl") by buildCrate() in the script */
+.pl{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pl.up{transform-origin:50% 100%}
+.pl.outer{background:linear-gradient(#1d1d1d,#151515)}
+.pl.outer.side{background:linear-gradient(#141414,#0e0e0e)}
+.pl.inner{background:#0a0a0a}
+.pl.floor{background:#060606}
+.pl.edge{background:#2c2c2c}
+.pl.shadow{background:radial-gradient(closest-side,rgba(40,30,10,.38),rgba(40,30,10,0));backface-visibility:visible}
+.crate-label{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:var(--paper);color:#111;padding:7px 12px 6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-align:center;line-height:1.5}
+.crate-label b{display:block;font-family:var(--f-body);font-weight:800;font-size:15px;letter-spacing:0;text-transform:none}
+
+/* sleeves standing in the crate */
+.sleeve{position:absolute;display:block;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sleeve::after{content:"";position:absolute;left:0;right:0;top:100%;height:170px} /* invisible skirt: keeps hover steady while the sleeve is lifted */
+.sleeve:focus-visible{outline:none}
+.sleeve:focus-visible .front{outline:4px solid var(--mustard);outline-offset:2px}
+.face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.face.back{transform:rotateY(180deg);padding:22px;overflow:hidden}
+.face.back::after,.filler::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+.face.back .bttl{display:block;margin-top:14px;font-weight:800;font-size:54px;line-height:.9;letter-spacing:-.03em}
+.face.back .lines{position:absolute;left:22px;right:22px;bottom:22px;height:96px;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 16px);opacity:.55}
+.tab{position:absolute;top:-25px;height:26px;width:68px;display:grid;place-items:center;background:var(--paper);color:#111;font-family:var(--f-mono);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:5px 5px 0 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.filler{position:absolute;transform-origin:50% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+
+/* ---------- 4. Sleeve covers (original designs, pure CSS) ----------
+   All sizes are in "cqw" = % of the cover's width, so the same cover
+   works small in the crate and large on a phone.                     */
+.cover{position:relative;display:block;width:100%;aspect-ratio:1/1;container-type:inline-size;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}
+.cover>*{position:absolute}
+.cover .code,.cover .by{top:4.6cqw;font-family:var(--f-mono);font-weight:500;font-size:3cqw;line-height:1;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.cover .code{left:5cqw}.cover .by{right:5cqw}
+.cover .ttl{left:4.6cqw;top:10cqw;white-space:nowrap}
+.cover .sub{font-family:var(--f-mono);font-weight:500;font-size:3.3cqw;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
+
+.c-projects{background:var(--red);color:#111}
+.c-projects .ttl{font-family:var(--f-poster);font-weight:900;font-size:22cqw;line-height:.82;text-transform:uppercase;color:var(--paper)}
+.c-projects .disc{width:84cqw;height:84cqw;left:37cqw;top:39cqw;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2.2cqw,rgba(244,234,214,.2) 2.2cqw 2.5cqw),radial-gradient(circle,var(--red) 0 6%,var(--paper) 6.2% 21%,#111 21.3%)}
+.c-projects .sub{left:5cqw;bottom:5cqw}
+
+.c-photos{background:var(--mustard);color:#111}
+.c-photos .ttl{font-family:var(--f-serif);font-style:italic;font-size:33cqw;line-height:.85;top:7cqw;letter-spacing:-.02em}
+.c-photos .strip{left:-12cqw;right:-12cqw;bottom:8cqw;height:31cqw;background:#111;transform:rotate(-7deg);display:flex;gap:2.4cqw;padding:6cqw 8cqw}
+.c-photos .strip::before,.c-photos .strip::after{content:"";position:absolute;left:0;right:0;height:2.2cqw;background:repeating-linear-gradient(90deg,var(--mustard) 0 2.6cqw,transparent 2.6cqw 5.4cqw)}
+.c-photos .strip::before{top:1.9cqw}.c-photos .strip::after{bottom:1.9cqw}
+.c-photos .strip i{flex:1;background:var(--paper)}
+.c-photos .strip i:nth-child(2){background:var(--red)}
+.c-photos .strip i:nth-child(4){background:var(--blue)}
+
+.c-about{background:var(--blue);color:var(--paper)}
+.c-about .ttl{font-family:var(--f-body);font-weight:800;font-size:27cqw;line-height:.9;letter-spacing:-.045em;top:11cqw}
+.c-about .sun{left:50%;bottom:-64cqw;width:112cqw;height:112cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--orange) 0 17cqw,transparent 17.2cqw),repeating-radial-gradient(circle,var(--paper) 0 6cqw,var(--blue) 6.1cqw 12cqw)}
+
+.c-contact{background:var(--mint);color:#10261a}
+.c-contact .ttl{font-family:var(--f-wide);font-weight:900;font-size:12.6cqw;line-height:1;text-transform:uppercase;top:11.5cqw;left:5cqw}
+.c-contact .dots{inset:33cqw 5cqw 5cqw 5cqw;background:radial-gradient(circle,#10261a 0 1.05cqw,transparent 1.2cqw) 0 0/7.5cqw 7.5cqw}
+.c-contact .ball{right:8cqw;bottom:9cqw;width:36cqw;height:36cqw;border-radius:50%;background:var(--orange)}
+.c-contact .sub{left:5cqw;bottom:5cqw;background:var(--mint);padding:2.4cqw 3.4cqw 2cqw 0}
+
+/* back-of-sleeve colours (same as the page that opens) */
+.b-projects{background:#f3ead7;color:#141210}
+.b-photos{background:#2a2520;color:#f3ead7}
+.b-about{background:var(--blue);color:var(--paper)}
+.b-contact{background:var(--mint);color:#10261a}
+
+/* ---------- 5. Phone: the crate becomes a vertical stack ---------- */
+.stack{display:none}
+@media (max-width:760px){
+  html{scroll-snap-type:y proximity}
+  .bar{padding:0 14px;gap:10px}
+  .bar nav{display:none}
+  .sound{margin-left:auto}
+  html.page-open .brand{display:none}
+  .home{display:block;height:auto;min-height:0;overflow:visible;background:var(--wall)}
+  .intro{padding:34px 7vw 10px}
+  .intro h1{font-size:clamp(52px,17vw,84px)}
+  .scene-wrap{display:none}
+  .stack{display:grid;gap:44px;padding:44px 7vw 70px;justify-items:center}
+  .card{position:relative;display:block;width:min(100%,420px);text-decoration:none;scroll-snap-align:center;box-shadow:0 14px 0 -6px rgba(20,18,16,.22),0 26px 0 -14px rgba(20,18,16,.12)}
+  .card .tab{left:16px;width:auto;padding:0 12px;font-size:11px}
+  .card:active{transform:translateY(-4px)}
+}
+
+/* ---------- 6. Pages (an opened sleeve) ---------- */
+.page{position:fixed;inset:var(--bar) 0 0 0;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--fg);
+  visibility:hidden;clip-path:circle(0% at var(--cx,60%) var(--cy,40%));transition:clip-path .45s cubic-bezier(.6,0,.8,.3),visibility 0s .45s}
+.page.open{visibility:visible;clip-path:circle(150% at var(--cx,60%) var(--cy,40%));transition:clip-path .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.page-in{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,48px) 80px}
+.p-projects{--bg:#f3ead7;--fg:#141210;--accent:#c23a22;--line:rgba(20,18,16,.2)}
+.p-photos{--bg:#2a2520;--fg:#f3ead7;--accent:#edb92e;--line:rgba(243,234,215,.25)}
+.p-about{--bg:#1d3a8f;--fg:#f4ead6;--accent:#ffd27a;--line:rgba(244,234,214,.3)}
+.p-contact{--bg:#cfe3d2;--fg:#10261a;--accent:#a8330f;--line:rgba(16,38,26,.25)}
+
+/* page header: the cover with a record peeking out, next to the title */
+.phero{display:grid;grid-template-columns:auto 1fr;gap:clamp(70px,13vw,190px);align-items:center;margin-bottom:clamp(36px,6vw,72px)}
+.art{position:relative;width:clamp(150px,24vw,300px)}
+.art .cover{position:relative;z-index:1;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.record{position:absolute;top:3%;left:52%;width:94%;aspect-ratio:1/1;border-radius:50%;
+  background:conic-gradient(from 25deg,rgba(255,255,255,0) 0 11%,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 21% 61%,rgba(255,255,255,.11) 66%,rgba(255,255,255,0) 71%),repeating-radial-gradient(circle,#0b0b0b 0 1.5px,#1a1a1a 1.5px 3px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.record .lbl{position:absolute;inset:32%;border-radius:50%;background:var(--lbl,var(--red));animation:spin 5s linear infinite;
+  background-image:linear-gradient(90deg,transparent 47%,rgba(0,0,0,.55) 47% 53%,transparent 53%);}
+.record .lbl::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--paper)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ptitle h1{font-size:clamp(54px,9vw,128px);line-height:.86;margin:12px 0 18px}
+.p-projects h1{font-family:var(--f-poster);font-weight:900;text-transform:uppercase}
+.p-photos h1{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.p-about h1{font-weight:800;letter-spacing:-.045em}
+.p-contact h1{font-family:var(--f-wide);font-weight:900;text-transform:uppercase;font-size:clamp(34px,6.2vw,84px);line-height:1}
+.ptitle .lead{font-size:clamp(17px,1.5vw,20px);max-width:30em}
+.ptitle .mono{color:var(--accent)}
+.pfoot{margin-top:64px;padding-top:18px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* PROJECTS: red band on top, moving strip, then a tracklist like the back of a record */
+.pband{background:var(--red);color:#111}
+.pband .page-in{padding-bottom:0}
+.pband .phero{margin-bottom:clamp(30px,5vw,56px)}
+.pband h1{color:var(--paper)}
+.pband .ptitle .mono{color:#111}
+.pband .lead{font-weight:600}
+.pband .art .cover{box-shadow:0 0 0 2px #111,12px 12px 0 #111}
+.ticker{background:#111;color:var(--paper);overflow:hidden;white-space:nowrap;padding:13px 0}
+.ticker div{display:inline-block;animation:ticker 26s linear infinite}
+.ticker span{font-family:var(--f-poster);font-weight:900;font-size:26px;line-height:1;text-transform:uppercase;letter-spacing:.03em;padding:0 20px}
+.ticker span::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mustard);margin-left:40px;vertical-align:3px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.track:nth-child(even) .tr-body{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.track:nth-child(even) .yt{order:2}
+.tracks{border-top:0!important}
+.tracks{list-style:none;border-top:3px solid var(--fg)}
+.track{padding:28px 0 40px;border-bottom:1.5px solid var(--line)}
+.tr-head{display:grid;grid-template-columns:auto 1fr auto;gap:8px 22px;align-items:baseline;margin-bottom:22px}
+.tr-no{font-family:var(--f-poster);font-weight:900;font-size:clamp(56px,8vw,112px);line-height:.8;color:var(--accent)}
+.tr-head h2{font-weight:800;font-size:clamp(24px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em}
+.tr-head .mono{margin-top:8px}
+.role{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1.5px solid var(--fg);border-radius:999px;white-space:nowrap}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;align-items:start}
+.yt{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;margin:0 12px 12px 0;
+  /* the video cover tilts toward the cursor: --rx/--ry/--px/--py are set by the script */
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  box-shadow:calc(12px + var(--sx,0px)) calc(12px + var(--sy,0px)) 0 var(--accent);
+  transition:transform .3s ease-out,box-shadow .3s ease-out}
+.yt.live{transition-duration:.08s}
+.yt img{transform:scale(1.05) translate(var(--px,0px),var(--py,0px));transition:transform .3s ease-out}
+.yt.live img{transform:scale(1.13) translate(var(--px,0px),var(--py,0px));transition-duration:.12s}
+.yt .play{transition:transform .2s}
+.yt.live .play{transform:scale(1.08)}
+.yt button{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yt img{width:100%;height:100%;object-fit:cover}
+.yt .play{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;background:var(--paper);color:#111;border-radius:999px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.yt .play::before{content:"";border-left:13px solid #111;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.yt button:hover .play{background:var(--mustard)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.notes{border:1.5px dashed var(--fg);padding:16px 18px 18px}
+.notes .mono{display:block;color:var(--accent);margin-bottom:8px}
+.sticker{display:inline-grid;place-items:center;text-align:center;width:128px;height:128px;margin-bottom:18px;border-radius:50%;background:var(--mustard);color:#111;transform:rotate(-9deg);font-family:var(--f-mono);font-size:10.5px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase}
+.sticker b{display:block;font-family:var(--f-poster);font-weight:900;font-size:34px;line-height:.9;letter-spacing:0}
+
+/* PHOTOS: second crate (desktop) or grid (phone) */
+.p-photos .phero{margin-bottom:8px}
+.p-photos .art{width:clamp(120px,13vw,170px)}
+.p-photos .ptitle h1{font-size:clamp(54px,7vw,96px)}
+.pstage{position:relative;--s:1;height:calc(540px*var(--s));touch-action:pan-y;user-select:none}
+.pscene{position:absolute;left:25%;top:82%;width:0;height:0;perspective:2600px;perspective-origin:260px -160px;transform:scale(var(--s))}
+.psleeve{position:absolute;display:block;transform-origin:50% 100%;padding:7px;background:var(--photo-bg);transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.psleeve img,.psleeve .ph{width:100%;height:100%;object-fit:contain;background:var(--photo-bg)}
+.psleeve.cur{cursor:zoom-in}
+.ph{display:grid;place-items:center;text-align:center;padding:12px;background:var(--mustard)!important;color:#111;font-family:var(--f-mono);font-size:11px;line-height:1.5;letter-spacing:.04em}
+.ph b{display:block;font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:44px;line-height:1;letter-spacing:0}
+.pctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.pctrl button,.lb button{width:48px;height:48px;border:1.5px solid var(--fg,#f3ead7);border-radius:50%;font-size:20px;line-height:1;color:var(--fg,#f3ead7)}
+.pctrl button:hover,.lb button:hover{background:var(--mustard);border-color:var(--mustard);color:#111}
+.pctrl .mono{min-width:7em;text-align:center}
+.phint{text-align:center;margin-top:14px;opacity:.8}
+.pgrid{display:none;grid-template-columns:1fr 1fr;gap:10px}
+.pgrid button{display:block;aspect-ratio:4/5;background:var(--photo-bg);overflow:hidden}
+.pgrid img,.pgrid .ph{width:100%;height:100%;object-fit:contain}
+
+/* lightbox (large photo) */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,7,6,.96);color:#f3ead7;display:none;grid-template-rows:1fr auto;touch-action:pan-y}
+.lb.open{display:grid}
+.lb figure{min-height:0;display:grid;place-items:center;padding:18px 18px 0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .ph{width:min(70vw,420px);aspect-ratio:1/1}
+.lb .row{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px}
+.lb .x{position:absolute;right:16px;top:14px}
+.lb .cap{min-width:9em;text-align:center}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about-text p{font-size:clamp(19px,1.9vw,24px);line-height:1.5;margin-bottom:1em}
+.facts{border-top:3px solid var(--fg)}
+.facts div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--line)}
+.facts dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:4px}
+
+/* CONTACT */
+.links{list-style:none;border-top:3px solid var(--fg);margin-bottom:56px}
+.links a{display:grid;grid-template-columns:8.5em 1fr auto;gap:12px;align-items:baseline;padding:20px 0;border-bottom:1.5px solid var(--line);text-decoration:none}
+.links .mono{color:var(--accent)}
+.links b{font-weight:800;font-size:clamp(20px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.links i{font-style:normal;font-size:26px;transition:transform .2s}
+.links a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.links a:hover i{transform:translate(4px,-4px)}
+.playing .mono{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.playing .mono::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.playing iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#10261a}
+
+@media (max-width:760px){
+  .phero{grid-template-columns:1fr;gap:26px}
+  .art{width:min(52vw,210px)}
+  .tr-head{grid-template-columns:auto 1fr}
+  .role{grid-column:1/-1;justify-self:start}
+  .tr-body,.about-grid,.track:nth-child(even) .tr-body{grid-template-columns:1fr}
+  .track:nth-child(even) .yt{order:0}
+  .pstage,.pctrl,.phint{display:none}
+  .pgrid{display:grid}
+  .links a{grid-template-columns:1fr auto}
+  .links .mono{grid-column:1/-1}
+  .playing iframe{height:232px}
+}
+
+/* ---------- 7. Less motion for people who ask for it ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sleeve,.psleeve,.page,.page.open{transition:none}
+  .record .lbl,.ticker div{animation:none}
+  .yt,.yt img{transform:none!important}
+  html{scroll-snap-type:none}
+}
+</style>
+<noscript><style>.page{position:static;visibility:visible;clip-path:none}.scene-wrap{display:none}</style></noscript>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="bar">
+  <a class="brand" href="#">Bruno Agtereek</a>
+  <a class="backbtn" href="#" id="back">&larr; Back to crate</a>
+  <nav aria-label="Pages">
+    <a href="#projects">Projects</a>
+    <a href="#photos">Photos</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="home" id="home">
+  <div class="intro">
+    <!-- EDIT: the intro text on the home screen -->
+    <p class="mono">AV-Techniek &middot; Hilversum Media Park &middot; Amsterdam</p>
+    <h1>Bruno<br>Agtereek</h1>
+    <p class="lead">Camera, editing and lighting. And a lot of photos in my free time.</p>
+    <p class="hint mono"><i></i>Pick a record from the crate</p>
+  </div>
+  <!-- desktop: the 3D crate (built by the script) -->
+  <div class="scene-wrap" id="sceneWrap"><div class="scene"><div class="crate" id="crate"></div></div></div>
+  <!-- phone: the same sleeves as a vertical stack (built by the script) -->
+  <nav class="stack" id="stack" aria-label="Pages"></nav>
+</main>
+
+<!-- ================= PAGE 1: PROJECTS ================= -->
+<section class="page p-projects" id="page-projects" aria-labelledby="t-projects">
+  <div class="pband"><div class="page-in">
+    <header class="phero">
+      <div class="art"><div class="record" style="--lbl:var(--paper)"><div class="lbl"></div></div><div data-cover="projects"></div></div>
+      <div class="ptitle">
+        <p class="mono">BA&ndash;001 &middot; Side A &middot; 2 tracks</p>
+        <h1 id="t-projects">Projects</h1>
+        <!-- EDIT: short intro for the projects page -->
+        <p class="lead">Two school projects from my first year. On both I did the camera work and the editing.</p>
+      </div>
+    </header>
+  </div>
+  <!-- EDIT: the words in the moving strip (written twice so it loops without a gap) -->
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Camera</span><span>Editing</span><span>Music video</span><span>Short film</span><span>1st place film festival 2025</span><span>Hilversum Media Park</span>
+    <span>Camera</span><span>Editing</span><span>Music video</span><span>Short film</span><span>1st place film festival 2025</span><span>Hilversum Media Park</span>
+  </div></div></div>
+  <div class="page-in">
+
+    <ol class="tracks">
+      <!-- ---- TRACK A1 ---- -->
+      <li class="track">
+        <div class="tr-head">
+          <span class="tr-no">A1</span>
+          <div>
+            <h2>You should see me in a crown</h2>
+            <p class="mono">Music video &middot; School group project &middot; Year 1</p>
+          </div>
+          <span class="role">Camera &middot; Editing</span>
+        </div>
+        <div class="tr-body">
+          <!-- EDIT: to change the video, replace the code after data-yt (the part after "v=" in the YouTube link) -->
+          <div class="yt" data-yt="GS1uHPw0zng" data-title="You should see me in a crown"></div>
+          <div class="notes">
+            <span class="mono">Liner notes</span>
+            <!-- EDIT: write your own experience here -->
+            <p>[Your own text here: what you did on this music video and what you learned from it.]</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- ---- TRACK A2 ---- -->
+      <li class="track">
+        <div class="tr-head">
+          <span class="tr-no">A2</span>
+          <div>
+            <h2>Universal Serial Bus</h2>
+            <p class="mono">Short action comedy film &middot; Final project &middot; Year 1</p>
+          </div>
+          <span class="role">Camera &middot; Editing</span>
+        </div>
+        <div class="tr-body">
+          <div class="yt" data-yt="fprK6DMeF2E" data-title="Universal Serial Bus"></div>
+          <div>
+            <p class="sticker"><span><b>1st</b>place &middot; jury vote<br>school film<br>festival 2025</span></p>
+            <div class="notes">
+              <span class="mono">Liner notes</span>
+              <!-- EDIT: write your own experience here -->
+              <p>[Your own text here: what you did on this short film and what you learned from it.]</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <footer class="pfoot mono"><span>Camera and editing: Bruno Agtereek</span><span>AV-Techniek &middot; Hilversum Media Park</span></footer>
+  </div>
+</section>
+
+<!-- ================= PAGE 2: PHOTOS ================= -->
+<section class="page p-photos" id="page-photos" aria-labelledby="t-photos">
+  <div class="page-in">
+    <header class="phero">
+      <div class="art"><div class="record" style="--lbl:var(--mustard)"><div class="lbl"></div></div><div data-cover="photos"></div></div>
+      <div class="ptitle">
+        <p class="mono">BA&ndash;002 &middot; Side B</p>
+        <h1 id="t-photos">Photos</h1>
+        <!-- EDIT: short intro for the photos page -->
+        <p class="lead">Photos I take in my free time.</p>
+      </div>
+    </header>
+
+    <!-- desktop: photo crate (built by the script from the PHOTOS list) -->
+    <div class="pstage" id="pstage"><div class="pscene"><div class="crate" id="pcrate"></div></div></div>
+    <div class="pctrl">
+      <button type="button" id="pprev" aria-label="Previous photo">&larr;</button>
+      <span class="mono" id="pcount" aria-live="polite"></span>
+      <button type="button" id="pnext" aria-label="Next photo">&rarr;</button>
+    </div>
+    <p class="phint mono">Arrow keys or swipe to flick &middot; click the photo to see it large</p>
+    <!-- phone: simple grid -->
+    <div class="pgrid" id="pgrid"></div>
+
+    <footer class="pfoot mono"><span>All photos: Bruno Agtereek</span><span>Side B</span></footer>
+  </div>
+</section>
+
+<!-- ================= PAGE 3: ABOUT ================= -->
+<section class="page p-about" id="page-about" aria-labelledby="t-about">
+  <div class="page-in">
+    <header class="phero">
+      <div class="art"><div class="record" style="--lbl:var(--orange)"><div class="lbl"></div></div><div data-cover="about"></div></div>
+      <div class="ptitle">
+        <p class="mono">BA&ndash;003 &middot; Side C</p>
+        <h1 id="t-about">About</h1>
+      </div>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <!-- EDIT: rewrite this in your own words -->
+        <p>I'm Bruno Agtereek. I have been studying AV-Techniek at Hilversum Media Park for two years now. There I learn editing, camera and lighting.</p>
+        <p>In my free time I take a lot of photos. I live in Amsterdam.</p>
+      </div>
+      <dl class="facts">
+        <!-- EDIT: facts on the right -->
+        <div><dt>Study</dt><dd>AV-Techniek, 2 years</dd></div>
+        <div><dt>Where</dt><dd>Hilversum Media Park</dd></div>
+        <div><dt>Based in</dt><dd>Amsterdam</dd></div>
+        <div><dt>I do</dt><dd>Editing, camera, lighting</dd></div>
+        <div><dt>Free time</dt><dd>Photography</dd></div>
+      </dl>
+    </div>
+
+    <footer class="pfoot mono"><span>Bruno Agtereek</span><span>Side C</span></footer>
+  </div>
+</section>
+
+<!-- ================= PAGE 4: CONTACT ================= -->
+<section class="page p-contact" id="page-contact" aria-labelledby="t-contact">
+  <div class="page-in">
+    <header class="phero">
+      <div class="art"><div class="record" style="--lbl:var(--orange)"><div class="lbl"></div></div><div data-cover="contact"></div></div>
+      <div class="ptitle">
+        <p class="mono">BA&ndash;004 &middot; Side D</p>
+        <h1 id="t-contact">Contact</h1>
+      </div>
+    </header>
+
+    <ul class="links">
+      <!-- EDIT: your contact links -->
+      <li><a href="mailto:BrunoAgtereek@gmail.com"><span class="mono">Email</span><b>BrunoAgtereek@gmail.com</b><i aria-hidden="true">&nearr;</i></a></li>
+      <li><a href="https://instagram.com/Brunoagtereek" target="_blank" rel="noopener"><span class="mono">Instagram</span><b>@Brunoagtereek</b><i aria-hidden="true">&nearr;</i></a></li>
+      <li><a href="https://www.linkedin.com/in/bruno-agtereek-65761834b/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>Bruno Agtereek</b><i aria-hidden="true">&nearr;</i></a></li>
+    </ul>
+
+    <div class="playing">
+      <p class="mono">Now playing</p>
+      <!-- EDIT: Spotify playlist (only loads when this page is opened) -->
+      <iframe title="Spotify playlist" data-src="https://open.spotify.com/embed/playlist/0AIjr767bNsl6snpLTUHNF?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <footer class="pfoot mono"><span>&copy; 2026 Bruno Agtereek</span><span>Side D</span></footer>
+  </div>
+</section>
+
+<!-- ================= LARGE PHOTO VIEW ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" class="x" id="lbx" aria-label="Close">&times;</button>
+  <figure id="lbfig"></figure>
+  <div class="row">
+    <button type="button" id="lbprev" aria-label="Previous photo">&larr;</button>
+    <span class="mono cap" id="lbcap"></span>
+    <button type="button" id="lbnext" aria-label="Next photo">&rarr;</button>
+  </div>
+</div>
+
+<!-- ================= SLEEVE COVERS =================
+     One template per sleeve. The script copies these into the crate,
+     the phone stack and the top of each page.                         -->
+<template id="tpl-projects">
+  <span class="cover c-projects">
+    <span class="code">BA&ndash;001 &middot; Side A</span><span class="by">Bruno Agtereek</span>
+    <span class="ttl">Projects</span>
+    <span class="disc"></span>
+    <span class="sub">Music video<br>Short film<br>2 tracks</span>
+  </span>
+</template>
+<template id="tpl-photos">
+  <span class="cover c-photos">
+    <span class="code">BA&ndash;002 &middot; Side B</span><span class="by">Bruno Agtereek</span>
+    <span class="ttl">Photos</span>
+    <span class="strip"><i></i><i></i><i></i><i></i><i></i></span>
+  </span>
+</template>
+<template id="tpl-about">
+  <span class="cover c-about">
+    <span class="code">BA&ndash;003 &middot; Side C</span><span class="by">Bruno Agtereek</span>
+    <span class="ttl">About</span>
+    <span class="sun"></span>
+  </span>
+</template>
+<template id="tpl-contact">
+  <span class="cover c-contact">
+    <span class="code">BA&ndash;004 &middot; Side D</span><span class="by">Bruno Agtereek</span>
+    <span class="ttl">Contact</span>
+    <span class="dots"></span><span class="ball"></span>
+    <span class="sub">Mail<br>Instagram<br>LinkedIn</span>
+  </span>
+</template>
+
+<script>
+/* ============================================================
+   EDIT: YOUR PHOTOS
+   Put the files in the "photos" folder next to this file and
+   list them here, in the order you want. "title" is optional.
+   Tip: export photos at about 1600px on the long side so the
+   site stays fast. If you also make small versions (about
+   600px), add them as  thumb:"thumbs/01.jpg"  and the crate
+   and grid will use those.
+   ============================================================ */
+const PHOTO_FOLDER = "photos/";
+const PHOTOS = [
+  { file: "01-park-walk.jpg", title: "Park walk" },
+  { file: "02-moored-boat.jpg", title: "Moored boat" },
+  { file: "03-wasps.jpg", title: "Wasps" },
+  { file: "04-coast-rope.jpg", title: "Coast rope" },
+  { file: "05-orange-shirt.jpg", title: "Orange shirt" },
+  { file: "06-old-man-boat.jpg", title: "Old man boat" },
+  { file: "07-cat-reaching.jpg", title: "Cat reaching" },
+  { file: "08-lighthouse.jpg", title: "Lighthouse" },
+  { file: "09-stars-heart.jpg", title: "Stars heart" },
+  { file: "10-lightning.jpg", title: "Lightning" },
+  { file: "11-cat-close-up.jpg", title: "Cat close-up" },
+];
+
+/* The four sleeves, front of the crate to the back. */
+const PAGES = [
+  { id: "projects", label: "Projects", code: "BA–001 · Side A" },
+  { id: "photos",   label: "Photos",   code: "BA–002 · Side B" },
+  { id: "about",    label: "About",    code: "BA–003 · Side C" },
+  { id: "contact",  label: "Contact",  code: "BA–004 · Side D" },
+];
+
+/* Camera angle on the crate (matches the reference photo):
+   rx = how far you look down on it, ry = how far it is turned. */
+const CAM = { rx: -22, ry: -36 };
+
+/* what is open right now (null = the crate) */
+let current = null, busy = false, pulled = null, token = 0, firstRoute = true;
+
+/* ---------- small helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phone = matchMedia("(max-width: 760px)");
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+const cover = id => $("#tpl-" + id).content.firstElementChild.cloneNode(true);
+const pad = n => String(n).padStart(2, "0");
+
+/* 3D maths: turn a position "as seen on screen" into crate coordinates,
+   so a sleeve can fly to a spot in front of the viewer. */
+const rad = d => d * Math.PI / 180;
+const rotX = (v, d) => { const c = Math.cos(rad(d)), s = Math.sin(rad(d)); return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]; };
+const rotY = (v, d) => { const c = Math.cos(rad(d)), s = Math.sin(rad(d)); return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c]; };
+const toLocal = w => rotY(rotX(w, -CAM.rx), -CAM.ry);
+/* every sleeve position is written with the same list of transforms, so the browser can animate between them */
+const tf = o => `translate3d(${o.x}px,${o.y}px,${o.z}px) rotateY(${o.ry || 0}deg) rotateX(${o.rx || 0}deg) rotateY(${o.flip || 0}deg) scale(${o.s || 1})`;
+const FACING = { ry: -CAM.ry, rx: -CAM.rx };   // cancels the camera angle: sleeve looks straight at you
+
+/* ---------- build a crate out of flat planes ----------
+   W = width, D = depth, Hf = front height, Hb = back height, T = wall thickness */
+function buildCrate(root, { W, D, Hf, Hb, T, label }) {
+  const k = 0.55;                                   // how far back the slanted side edge runs
+  const up = (cls, w, h, t, clip) => { const e = el("div", "pl up " + cls); e.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h}px;transform:${t};` + (clip ? `clip-path:${clip};` : ""); root.appendChild(e); return e; };
+  const flat = (cls, w, h, x, y, z, rx) => { const e = el("div", "pl " + cls); e.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px;transform:translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg);`; root.appendChild(e); return e; };
+  const p = (100 * (Hb - Hf) / Hb).toFixed(2);
+  const lowLeft = `polygon(0 100%,0 ${p}%,${k * 100}% 0,100% 0,100% 100%)`;
+  const lowRight = `polygon(0 0,${100 - k * 100}% 0,100% ${p}%,100% 100%,0 100%)`;
+  flat("shadow", W * 1.9, D * 1.9, 30, 1, 20, 90);
+  flat("floor", W, D, 0, -1, 0, 90);
+  const front = up("outer", W + 2, Hf, `translate3d(0,0,${D / 2}px)`);
+  up("inner", W, Hf, `translate3d(0,0,${D / 2 - T}px) rotateY(180deg)`);
+  up("outer", W + 2, Hb, `translate3d(0,0,${-D / 2}px) rotateY(180deg)`);
+  up("inner", W, Hb, `translate3d(0,0,${-D / 2 + T}px)`);
+  up("outer side", D + 2, Hb, `translate3d(${W / 2}px,0,0) rotateY(90deg)`, lowLeft);
+  up("inner", D, Hb, `translate3d(${W / 2 - T}px,0,0) rotateY(-90deg)`, lowRight);
+  up("outer side", D + 2, Hb, `translate3d(${-W / 2}px,0,0) rotateY(-90deg)`, lowRight);
+  up("inner", D, Hb, `translate3d(${-W / 2 + T}px,0,0) rotateY(90deg)`, lowLeft);
+  // top edges of the walls (gives the crate its thickness)
+  flat("edge", W, T, 0, -Hf, D / 2 - T / 2, 90);
+  flat("edge", W, T, 0, -Hb, -D / 2 + T / 2, 90);
+  const L = Math.hypot(k * D, Hb - Hf), slope = Math.atan2(k * D, Hb - Hf) * 180 / Math.PI;
+  for (const sx of [-1, 1]) {
+    flat("edge", T, (1 - k) * D, sx * (W / 2 - T / 2), -Hb, -D / 2 + (1 - k) * D / 2, 90);
+    flat("edge", T, L, sx * (W / 2 - T / 2), -(Hb + Hf) / 2, D / 2 - k * D / 2, slope);
+  }
+  if (label) front.appendChild(el("div", "crate-label", label));
+}
+
+/* ---------- sound: a soft paper "flick", off until you switch it on ---------- */
+let actx = null, flickBuf = null, soundOn = false;
+function flick() {
+  if (!soundOn || !actx) return;
+  const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  src.buffer = flickBuf; f.type = "bandpass"; f.frequency.value = 2200 + Math.random() * 900; f.Q.value = .7; g.gain.value = .16;
+  src.connect(f).connect(g).connect(actx.destination); src.start();
+}
+$("#sound").addEventListener("click", e => {
+  soundOn = !soundOn;
+  if (soundOn && !actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const n = Math.floor(actx.sampleRate * .05); flickBuf = actx.createBuffer(1, n, actx.sampleRate);
+    const d = flickBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  }
+  e.currentTarget.setAttribute("aria-pressed", soundOn); e.currentTarget.textContent = soundOn ? "Sound on" : "Sound off";
+  flick();
+});
+
+/* ============================================================
+   HOME CRATE
+   ============================================================ */
+const crate = $("#crate"), sceneWrap = $("#sceneWrap"), home = $("#home");
+const S = 300, LEAN = 12;          // sleeve size and how far sleeves lean back
+const sleeves = {};
+buildCrate(crate, { W: 340, D: 300, Hf: 150, Hb: 290, T: 8, label: "<b>Bruno Agtereek</b>Portfolio &middot; 4 records" });
+
+// plain sleeves at the back, only there to fill the crate
+["#3a3833", "#b9b1a0", "#6f7d70", "#cdc4b0", "#514c45", "#a59c88", "#2d3b4d"].forEach((c, i) => {
+  const f = el("div", "filler"); const h = S - (i * 7) % 5;
+  f.style.cssText = `width:${S}px;height:${h}px;left:${-S / 2}px;top:${-h}px;background:${c};transform:${tf({ x: (i * 5) % 9 - 4, y: -2, z: -76 + i * 11, rx: LEAN + (i % 2) })}`;
+  crate.appendChild(f);
+});
+
+/* Hover: the sleeve you point at slides up, and so do the ones behind it,
+   so their tabs never get covered and stay easy to click. */
+let hovered = -1, hoverT = 0;
+function setHover(i) {
+  clearTimeout(hoverT);
+  if (current || busy || i === hovered) return;
+  hovered = i; if (i >= 0) flick();
+  const d = i === 0 ? 45 : 150;            // the front sleeve is already visible, it only needs a nudge
+  PAGES.forEach((p, j) => { const s = sleeves[p.id]; s.style.transform = tf(i >= 0 && j >= i ? s._up(d, j === i ? 5 : LEAN) : s._rest); });
+}
+
+PAGES.forEach((p, i) => {
+  // 1) sleeve in the 3D crate
+  const a = el("a", "sleeve", `<span class="face front"></span><span class="face back b-${p.id}"><span class="mono">${p.code}</span><span class="bttl">${p.label}</span><span class="lines"></span></span><span class="tab" style="left:${6 + i * 74}px">${p.label}</span>`);
+  a.href = "#" + p.id; a.setAttribute("aria-label", p.label);
+  a.style.cssText = `width:${S}px;height:${S}px;left:${-S / 2}px;top:${-S}px`;
+  $(".front", a).appendChild(cover(p.id));
+  a._rest = { x: 0, y: -2, z: 106 - i * 30, rx: LEAN };
+  a.style.transform = tf(a._rest);
+  // sliding a sleeve up along its own lean keeps it from cutting through its neighbours
+  a._up = (d, rx) => ({ ...a._rest, y: a._rest.y - d * Math.cos(rad(LEAN)), z: a._rest.z - d * Math.sin(rad(LEAN)), rx });
+  a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") setHover(i); });
+  a.addEventListener("pointerleave", () => { hoverT = setTimeout(() => setHover(-1), 110); });
+  a.addEventListener("focus", () => setHover(i));
+  a.addEventListener("blur", () => setHover(-1));
+  crate.appendChild(a); sleeves[p.id] = a;
+
+  // 2) same sleeve as a card in the phone stack
+  const card = el("a", "card", `<span class="tab">${p.label}</span>`);
+  card.href = "#" + p.id; card.appendChild(cover(p.id)); $("#stack").appendChild(card);
+
+  // 3) and as the artwork at the top of its page
+  $(`[data-cover="${p.id}"]`).replaceWith(cover(p.id));
+});
+
+// scale the crate to the space it has
+function fitCrate() {
+  const r = sceneWrap.getBoundingClientRect(); if (!r.width) return;
+  sceneWrap.style.setProperty("--s", Math.max(.5, Math.min(1.5, r.height / 640, r.width / 540)).toFixed(3));
+}
+addEventListener("resize", fitCrate); fitCrate();
+
+// the crate tilts a little with the mouse
+let tx = 0, ty = 0, cx = 0, cy = 0;
+if (!reduced) {
+  addEventListener("pointermove", e => { if (e.pointerType === "touch") return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+  (function frame() {
+    const gx = current || busy ? 0 : tx, gy = current || busy ? 0 : ty;
+    if (Math.abs(gx - cx) + Math.abs(gy - cy) > .0008) {
+      cx += (gx - cx) * .07; cy += (gy - cy) * .07;
+      crate.style.transform = `rotateX(${(CAM.rx - cy * 5).toFixed(2)}deg) rotateY(${(CAM.ry + cx * 8).toFixed(2)}deg)`;
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+
+/* ============================================================
+   OPENING AND CLOSING PAGES
+   The address bar decides what is open:  #projects  #photos
+   #about  #contact  — nothing after the # means the crate.
+   ============================================================ */
+const pageEl = id => $("#page-" + id);
+
+function route() {
+  const id = location.hash.slice(1);
+  if (PAGES.some(p => p.id === id)) openPage(id, firstRoute); else closePage();
+  firstRoute = false;
+}
+addEventListener("hashchange", route);
+
+async function openPage(id, instant) {
+  if (current === id) return;
+  const my = ++token, fromCrate = !current;
+  if (current) hidePage(current);
+  current = id;
+  const s = sleeves[id];
+  // pull the sleeve out of the crate, turn it around, then open it
+  if (fromCrate && !instant && !reduced && !phone.matches) {
+    busy = true; pulled = s; hovered = -1; clearTimeout(hoverT); flick();
+    PAGES.forEach(p => { if (sleeves[p.id] !== s) sleeves[p.id].style.transform = tf(sleeves[p.id]._rest); });
+    s.style.transitionDuration = ".42s"; s.style.transform = tf(s._up(340, LEAN));
+    await sleep(400); if (my !== token) return;
+    const t = toLocal([-20, -215, 190]);
+    s.style.transitionDuration = ".62s"; s.style.transform = tf({ x: t[0], y: t[1], z: t[2], ...FACING, flip: 180, s: 1.1 });
+    await sleep(560); if (my !== token) return;
+    const r = $(".back", s).getBoundingClientRect(), pg = pageEl(id);
+    pg.style.setProperty("--cx", (r.left + r.width / 2) + "px");
+    pg.style.setProperty("--cy", (r.top + r.height / 2 - 56) + "px");
+  }
+  const pg = pageEl(id);
+  pg.scrollTop = 0; pg.classList.add("open");
+  document.documentElement.classList.add("page-open");
+  home.inert = true;
+  $$(".bar nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = PAGES.find(p => p.id === id).label + " — Bruno Agtereek";
+  if (id === "photos") buildPhotos();
+  if (id === "contact") { const f = $(".playing iframe"); if (!f.src) f.src = f.dataset.src; }
+  if (!instant) $("#back").focus({ preventScroll: true });
+}
+
+function hidePage(id) {
+  const pg = pageEl(id); pg.classList.remove("open");
+  $$(".yt", pg).forEach(resetVideo);            // stop any playing video
+}
+
+async function closePage() {
+  const my = ++token, was = current; current = null;
+  if (was) hidePage(was);
+  document.documentElement.classList.remove("page-open");
+  home.inert = false; document.title = "Bruno Agtereek — Portfolio";
+  $$(".bar nav a").forEach(a => a.removeAttribute("aria-current"));
+  const s = pulled; pulled = null;
+  if (s) {                                      // put the sleeve back in the crate
+    await sleep(260);
+    s.style.transitionDuration = ".5s"; s.style.transform = tf(s._up(340, LEAN));
+    await sleep(430);
+    s.style.transitionDuration = ""; s.style.transform = tf(s._rest); flick();
+    await sleep(300);
+  }
+  if (my === token) busy = false;
+}
+
+/* ---------- YouTube: show a picture first, load the player on click (keeps the site fast) ---------- */
+function resetVideo(box) {
+  const id = box.dataset.yt, title = box.dataset.title;
+  box.innerHTML = `<button type="button" aria-label="Play video: ${title}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play">Play video</span></button>`;
+  $("button", box).addEventListener("click", () => {
+    box.classList.remove("live"); ["--rx", "--ry", "--sx", "--sy"].forEach(v => box.style.removeProperty(v));
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  });
+}
+$$(".yt").forEach(resetVideo);
+
+// video covers tilt toward the cursor
+if (!reduced) $$(".yt").forEach(box => {
+  const set = (x, y) => {                       // x and y run from -1 to 1 across the cover
+    box.style.setProperty("--ry", (x * 9).toFixed(2) + "deg"); box.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg");
+    box.style.setProperty("--px", (-x * 10).toFixed(1) + "px"); box.style.setProperty("--py", (-y * 7).toFixed(1) + "px");
+    box.style.setProperty("--sx", (-x * 8).toFixed(1) + "px"); box.style.setProperty("--sy", (-y * 8).toFixed(1) + "px");
+  };
+  box.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch" || $("iframe", box)) return;
+    const r = box.getBoundingClientRect(); box.classList.add("live");
+    set((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
+  });
+  box.addEventListener("pointerleave", () => { box.classList.remove("live"); set(0, 0); });
+});
+
+/* ============================================================
+   PHOTOS: second crate (desktop) / grid (phone) + large view
+   ============================================================ */
+const pcrate = $("#pcrate"), pstage = $("#pstage"), pgrid = $("#pgrid");
+const PS = 250;                    // photo sleeve size in the crate
+let pcur = 0, pbuilt = null, psl = [];
+const small = p => PHOTO_FOLDER + (p.thumb || p.file);
+const missing = (p, i) => el("span", "ph", `<span><b>${pad(i + 1)}</b>add ${PHOTO_FOLDER}${p.file}</span>`);
+function setImg(img, p, i) {       // load a photo; if the file is not there yet, show a placeholder
+  if (img.dataset.done) return; img.dataset.done = 1;
+  img.addEventListener("error", () => img.replaceWith(missing(p, i)), { once: true });
+  img.src = small(p);
+}
+
+function buildPhotos() {
+  const mode = phone.matches ? "grid" : "crate";
+  if (pbuilt === mode) { if (mode === "crate") { fitPhotos(); layoutPhotos(); } return; }
+  pbuilt = mode;
+  if (mode === "grid") {
+    pgrid.innerHTML = "";
+    PHOTOS.forEach((p, i) => {
+      const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Open photo " + (i + 1));
+      const img = el("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = p.title || "Photo " + (i + 1);
+      img.addEventListener("error", () => img.replaceWith(missing(p, i)), { once: true }); img.src = small(p);
+      b.appendChild(img); b.addEventListener("click", () => openLb(i)); pgrid.appendChild(b);
+    });
+    return;
+  }
+  if (!psl.length) {
+    buildCrate(pcrate, { W: 300, D: 260, Hf: 120, Hb: 230, T: 8 });
+    psl = PHOTOS.map((p, i) => {
+      const b = el("button", "psleeve"); b.type = "button"; b.setAttribute("aria-label", "Photo " + (i + 1));
+      b.style.cssText = `width:${PS}px;height:${PS}px;left:${-PS / 2}px;top:${-PS}px`;
+      const img = el("img"); img.alt = p.title || "Photo " + (i + 1); img.decoding = "async"; img.draggable = false; b.appendChild(img);
+      b.addEventListener("click", () => { if (dragged) return; i === pcur ? openLb(i) : goPhoto(i); });
+      pcrate.appendChild(b); return b;
+    });
+  }
+  fitPhotos(); layoutPhotos();
+}
+function fitPhotos() { const w = pstage.getBoundingClientRect().width; if (w) pstage.style.setProperty("--s", Math.max(.6, Math.min(1.25, w / 900)).toFixed(3)); }
+addEventListener("resize", () => { if (current === "photos") buildPhotos(); });
+
+// where every photo sleeve sits: seen ones lean forward, the current one floats next to the crate, the rest lean back
+function layoutPhotos() {
+  const n = psl.length, zFront = 92, zBack = -66, gap = n > 1 ? Math.min(16, (zFront - zBack) / (n - 1)) : 0;
+  const out = toLocal([455, 62, 70]);
+  psl.forEach((b, i) => {
+    const z = zFront - i * gap;
+    b.classList.toggle("cur", i === pcur);
+    b.tabIndex = i === pcur ? 0 : -1;
+    b.style.transform = i === pcur ? tf({ x: out[0], y: out[1], z: out[2], ...FACING, s: 1.6 })
+      : tf({ x: 0, y: -2, z: i < pcur ? z + 8 : z, rx: i < pcur ? -13 : LEAN });
+    const im = $("img", b); if (im && i >= pcur - 2 && i <= pcur + 7) setImg(im, PHOTOS[i], i);   // only load photos near the one you look at
+  });
+  $("#pcount").textContent = n ? `${pad(pcur + 1)} / ${pad(n)}` : "No photos yet";
+}
+function goPhoto(i) { const n = PHOTOS.length; if (!n) return; pcur = (i + n) % n; flick(); if (pbuilt === "crate") layoutPhotos(); }
+$("#pprev").addEventListener("click", () => goPhoto(pcur - 1));
+$("#pnext").addEventListener("click", () => goPhoto(pcur + 1));
+
+// swipe (also works with a mouse drag)
+let dragged = false;
+function swipe(target, onStep) {
+  let x0 = null;
+  target.addEventListener("pointerdown", e => { x0 = e.clientX; dragged = false; });
+  target.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) { dragged = true; onStep(dx < 0 ? 1 : -1); setTimeout(() => dragged = false, 50); } });
+  target.addEventListener("pointercancel", () => x0 = null);
+}
+swipe(pstage, d => goPhoto(pcur + d));
+
+/* ---------- large photo view ---------- */
+const lb = $("#lb"), lbfig = $("#lbfig");
+let lbOpen = false, lbReturn = null;
+function showLb() {
+  const p = PHOTOS[pcur]; lbfig.innerHTML = "";
+  const img = el("img"); img.alt = p.title || "Photo " + (pcur + 1);
+  img.addEventListener("error", () => img.replaceWith(missing(p, pcur)), { once: true });
+  img.src = PHOTO_FOLDER + p.file; lbfig.appendChild(img);
+  $("#lbcap").textContent = `${pad(pcur + 1)} / ${pad(PHOTOS.length)}` + (p.title ? " · " + p.title : "");
+}
+function openLb(i) { pcur = i; lbReturn = document.activeElement; lbOpen = true; lb.classList.add("open"); showLb(); $("#lbx").focus(); }
+function closeLb() { lbOpen = false; lb.classList.remove("open"); lbfig.innerHTML = ""; if (pbuilt === "crate") layoutPhotos(); if (lbReturn) lbReturn.focus(); }
+function stepLb(d) { const n = PHOTOS.length; pcur = (pcur + d + n) % n; showLb(); }
+$("#lbx").addEventListener("click", closeLb);
+$("#lbprev").addEventListener("click", () => stepLb(-1));
+$("#lbnext").addEventListener("click", () => stepLb(1));
+lbfig.addEventListener("click", e => { if (e.target === lbfig) closeLb(); });
+swipe(lb, d => stepLb(d));
+
+/* ---------- keyboard ---------- */
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (lbOpen) closeLb(); else if (current) location.hash = ""; }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    const d = e.key === "ArrowRight" ? 1 : -1;
+    if (lbOpen) stepLb(d); else if (current === "photos" && pbuilt === "crate") goPhoto(pcur + d);
+  }
+});
+
+route();   // open the right page if the address already has #something
+</script>
+</body>
+</html>
