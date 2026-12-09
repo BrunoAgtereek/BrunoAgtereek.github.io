@@ -236,6 +236,16 @@ html.page-open .backbtn{display:inline-flex}
 .sticker{display:inline-grid;place-items:center;text-align:center;width:128px;height:128px;margin-bottom:18px;border-radius:50%;background:var(--mustard);color:#111;transform:rotate(-9deg);font-family:var(--f-mono);font-size:10.5px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase}
 .sticker b{display:block;font-family:var(--f-poster);font-weight:900;font-size:34px;line-height:.9;letter-spacing:0}
 
+/* prize photos under the short film */
+.award{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:center;margin-top:34px}
+.award figure{background:#fffaf0;padding:10px 10px 32px;box-shadow:0 0 0 1px var(--line),8px 8px 0 var(--accent);transition:transform .3s ease-out}
+.award figure:nth-child(1){transform:rotate(-2.5deg)}
+.award figure:nth-child(2){transform:rotate(1.8deg)}
+.award figure:hover{transform:rotate(0) scale(1.03)}
+.award img{width:100%;height:auto}
+.award .mono{grid-column:1/-1;color:var(--accent)}
+@media (max-width:760px){.award{grid-template-columns:1fr}}
+
 /* PHOTOS: second crate (desktop) or grid (phone) */
 .p-photos .phero{margin-bottom:8px}
 .p-photos .art{width:clamp(120px,13vw,170px)}
@@ -348,7 +358,7 @@ html.page-open .backbtn{display:inline-flex}
         <p class="mono">BA&ndash;001 &middot; Side A &middot; 2 tracks</p>
         <h1 id="t-projects">Projects</h1>
         <!-- EDIT: short intro for the projects page -->
-        <p class="lead">Two school projects from my first year. On both I did the camera work and the editing.</p>
+        <p class="lead">Two school projects I made with my classmates. On both I worked on camera and editing.</p>
       </div>
     </header>
   </div>
@@ -366,7 +376,7 @@ html.page-open .backbtn{display:inline-flex}
           <span class="tr-no">A1</span>
           <div>
             <h2>You should see me in a crown</h2>
-            <p class="mono">Music video &middot; School group project &middot; Year 1</p>
+            <p class="mono">Music video &middot; School group project</p>
           </div>
           <span class="role">Camera &middot; Editing</span>
         </div>
@@ -376,7 +386,7 @@ html.page-open .backbtn{display:inline-flex}
           <div class="notes">
             <span class="mono">Liner notes</span>
             <!-- EDIT: write your own experience here -->
-            <p>[Your own text here: what you did on this music video and what you learned from it.]</p>
+            <p>Working together with my fellow students, we had to make a video clip for a music song of our choice. I did some of the camera work and a part of the editing.</p>
           </div>
         </div>
       </li>
@@ -387,7 +397,7 @@ html.page-open .backbtn{display:inline-flex}
           <span class="tr-no">A2</span>
           <div>
             <h2>Universal Serial Bus</h2>
-            <p class="mono">Short action comedy film &middot; Final project &middot; Year 1</p>
+            <p class="mono">Short film &middot; Final project &middot; Year 2</p>
           </div>
           <span class="role">Camera &middot; Editing</span>
         </div>
@@ -398,9 +408,15 @@ html.page-open .backbtn{display:inline-flex}
             <div class="notes">
               <span class="mono">Liner notes</span>
               <!-- EDIT: write your own experience here -->
-              <p>[Your own text here: what you did on this short film and what you learned from it.]</p>
+              <p>For our final project of the second year we had to make a short movie. Me and my friends worked together and made this short movie, and we even won a prize from the jury at the official viewing.</p>
             </div>
           </div>
+        </div>
+        <!-- EDIT: photos from the prize night -->
+        <div class="award">
+          <figure><img src="photos/usb-award.jpg" alt="Bruno with the USB poster and the trophy" loading="lazy" width="1400" height="1050"></figure>
+          <figure><img src="photos/usb-crew.jpg" alt="The class together after winning the prize" loading="lazy" width="1400" height="788"></figure>
+          <p class="mono">The night we won &middot; Universal Serial Bus</p>
         </div>
       </li>
     </ol>
