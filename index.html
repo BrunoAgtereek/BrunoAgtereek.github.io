@@ -291,9 +291,6 @@ html.page-open .backbtn{display:inline-flex}
 .links i{font-style:normal;font-size:26px;transition:transform .2s}
 .links a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .links a:hover i{transform:translate(4px,-4px)}
-.playing .mono{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.playing .mono::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.playing iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#10261a}
 
 @media (max-width:760px){
   .phero{grid-template-columns:1fr;gap:26px}
@@ -306,8 +303,7 @@ html.page-open .backbtn{display:inline-flex}
   .pgrid{display:grid}
   .links a{grid-template-columns:1fr auto}
   .links .mono{grid-column:1/-1}
-  .playing iframe{height:232px}
-}
+  }
 
 /* ---------- 7. Less motion for people who ask for it ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -502,11 +498,6 @@ html.page-open .backbtn{display:inline-flex}
       <li><a href="https://www.linkedin.com/in/bruno-agtereek-65761834b/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>Bruno Agtereek</b><i aria-hidden="true">&nearr;</i></a></li>
     </ul>
 
-    <div class="playing">
-      <p class="mono">Now playing</p>
-      <!-- EDIT: Spotify playlist (only loads when this page is opened) -->
-      <iframe title="Spotify playlist" data-src="https://open.spotify.com/embed/playlist/0AIjr767bNsl6snpLTUHNF?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-    </div>
 
     <footer class="pfoot mono"><span>&copy; 2026 Bruno Agtereek</span><span>Side D</span></footer>
   </div>
@@ -777,7 +768,6 @@ async function openPage(id, instant) {
   $$(".bar nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = PAGES.find(p => p.id === id).label + " — Bruno Agtereek";
   if (id === "photos") buildPhotos();
-  if (id === "contact") { const f = $(".playing iframe"); if (!f.src) f.src = f.dataset.src; }
   if (!instant) $("#back").focus({ preventScroll: true });
 }
 
